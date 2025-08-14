@@ -114,7 +114,7 @@ class AcademicFeeResource extends Resource
                 Tables\Columns\TextColumn::make('filiere.name')
                     ->sortable()
                     ->label('Filière'),
-                Tables\Columns\TextColumn::make('promotion.name')
+                Tables\Columns\TextColumn::make('promotion.year')
                     ->sortable()
                     ->label('Promotion'),
                 Tables\Columns\TextColumn::make('frequency')
@@ -154,8 +154,8 @@ class AcademicFeeResource extends Resource
                     ->label('Promotion')
                     ->options(
                         Promotion::query()
-                            ->whereNotNull('name')
-                            ->pluck('name', 'id')
+                            ->whereNotNull('year')
+                            ->pluck('year', 'id')
                     )
                     ->searchable(),
                 Tables\Filters\SelectFilter::make('frequency')

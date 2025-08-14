@@ -99,7 +99,7 @@ class PaymentResource extends Resource
                         ]),
 
                     Forms\Components\Select::make('academic_fee_id')
-                       //->relationship('academicFee', 'name') // Assurez-vous que cette relation existe
+                      ->relationship('academicFee', 'name') // Assurez-vous que cette relation existe
                         ->required()
                         ->label('Frais académique')
                         ->searchable()
