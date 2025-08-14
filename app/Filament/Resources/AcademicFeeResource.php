@@ -20,8 +20,6 @@ class AcademicFeeResource extends Resource
     protected static ?string $model = AcademicFee::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';
-    protected static ?string $navigationGroup = 'Gestion financière';
-    protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form
     {
@@ -48,7 +46,7 @@ class AcademicFeeResource extends Resource
                         Forms\Components\TextInput::make('amount')
                             ->required()
                             ->numeric()
-                            ->prefix('$')
+                            ->prefix('FCFA')
                             ->label('Montant'),
                         Forms\Components\Select::make('frequency')
                             ->required()
@@ -73,13 +71,23 @@ class AcademicFeeResource extends Resource
                         Forms\Components\Select::make('filiere_id')
                             ->required()
                             ->label('Filière')
-                            ->options(Filiere::all()->pluck('name', 'id'))
+                            ->options(
+                                Filiere::query()
+                                    ->whereNotNull('name') // ou le champ correct
+                                    ->pluck('name', 'id')
+                                    ->toArray()
+                            )
                             ->searchable()
                             ->preload(),
                         Forms\Components\Select::make('promotion_id')
                             ->required()
                             ->label('Promotion')
-                            ->options(Promotion::all()->pluck('year', 'id'))
+                            ->options(
+                                Promotion::query()
+                                    ->whereNotNull('year') // ou le champ correct
+                                    ->pluck('year', 'id')
+                                    ->toArray()
+                            )
                             ->searchable()
                             ->preload(),
                     ])->columns(2),
@@ -101,7 +109,7 @@ class AcademicFeeResource extends Resource
                 Tables\Columns\TextColumn::make('amount')
                     ->numeric()
                     ->sortable()
-                    ->money('USD')
+                    ->money('XOF')
                     ->label('Montant'),
                 Tables\Columns\TextColumn::make('filiere.name')
                     ->sortable()
@@ -136,11 +144,19 @@ class AcademicFeeResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('filiere_id')
                     ->label('Filière')
-                    ->options(Filiere::all()->pluck('name', 'id'))
+                    ->options(
+                        Filiere::query()
+                            ->whereNotNull('name')
+                            ->pluck('name', 'id')
+                    )
                     ->searchable(),
                 Tables\Filters\SelectFilter::make('promotion_id')
                     ->label('Promotion')
-                    ->options(Promotion::all()->pluck('name', 'id'))
+                    ->options(
+                        Promotion::query()
+                            ->whereNotNull('name')
+                            ->pluck('name', 'id')
+                    )
                     ->searchable(),
                 Tables\Filters\SelectFilter::make('frequency')
                     ->label('Fréquence')
@@ -183,7 +199,7 @@ class AcademicFeeResource extends Resource
     public static function getRelations(): array
     {
         return [
-          //  RelationManagers\PaymentsRelationManager::class, // Si vous avez une relation avec les paiements
+            //
         ];
     }
 
@@ -195,10 +211,5 @@ class AcademicFeeResource extends Resource
             'view' => Pages\ViewAcademicFee::route('/{record}'),
             'edit' => Pages\EditAcademicFee::route('/{record}/edit'),
         ];
-    }
-
-    public static function getNavigationBadge(): ?string
-    {
-        return static::getModel()::count();
     }
 }
