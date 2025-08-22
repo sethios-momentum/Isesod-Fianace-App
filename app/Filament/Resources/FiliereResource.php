@@ -22,7 +22,7 @@ class FiliereResource extends Resource
     protected static ?string $navigationLabel = 'Departements';
     protected static ?string $modelLabel = 'Departement';
     protected static ?string $pluralModelLabel = 'Departements';
-    protected static ?string $navigationGroup = 'Gestion académique';
+    protected static ?string $navigationGroup = 'Paramètres';
     protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form

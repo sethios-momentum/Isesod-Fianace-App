@@ -19,7 +19,15 @@ class AcademicFeeResource extends Resource
 {
     protected static ?string $model = AcademicFee::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';
+     protected static ?string $navigationIcon = 'heroicon-o-credit-card';
+
+    protected static ?string $navigationLabel = 'Frais Budgétaires';
+
+    protected static ?string $modelLabel = 'Frais Budgétaires';
+
+    protected static ?string $pluralModelLabel = 'Frais Budgétaires';
+
+    protected static ?string $navigationGroup = 'Gestion financière';
 
     public static function form(Form $form): Form
     {

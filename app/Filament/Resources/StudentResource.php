@@ -21,7 +21,7 @@ class StudentResource extends Resource
     protected static ?string $navigationLabel = 'Agents';
     protected static ?string $modelLabel = 'Agent';
     protected static ?string $pluralModelLabel = 'Agents';
-    protected static ?string $navigationGroup = 'Gestion des Agents';
+    protected static ?string $navigationGroup = 'Paramètres';
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form

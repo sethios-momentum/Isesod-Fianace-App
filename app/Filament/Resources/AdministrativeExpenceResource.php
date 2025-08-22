@@ -24,7 +24,7 @@ class AdministrativeExpenceResource extends Resource
     protected static ?string $navigationLabel = 'Dépenses Administratives';
     protected static ?string $modelLabel = 'dépense administrative';
     protected static ?string $pluralModelLabel = 'dépenses administratives';
-    protected static ?string $navigationGroup = 'Gestion Financière';
+    protected static ?string $navigationGroup = 'Gestion financière';
     protected static ?int $navigationSort = 4;
 
     public static function form(Form $form): Form

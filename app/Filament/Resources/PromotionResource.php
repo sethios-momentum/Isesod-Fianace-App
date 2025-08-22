@@ -19,6 +19,8 @@ class PromotionResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
         protected static ?string $navigationGroup = 'Paramètres';
+    protected static ?string $modelLabel = 'Année budgetaire';
+    protected static ?string $pluralModelLabel = 'Année budgetaires';
 
 
     public static function form(Form $form): Form
