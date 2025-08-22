@@ -32,7 +32,7 @@ class MasterPanelProvider extends PanelProvider
                 'danger' => '#ef4444',   // red
                 'gray' => '#6b7280',     // gray
                 'info' => '#3b82f6',     // blue
-                'primary' => '#6366f1',  // indigo
+                'primary' => '#f59e45',  // indigo
                 'success' => '#10b981',  // emerald
                 'warning' => '#f59e42'   // orange
             ])
