@@ -19,9 +19,9 @@ class FiliereResource extends Resource
     protected static ?string $model = Filiere::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-academic-cap';
-    protected static ?string $navigationLabel = 'Filières';
-    protected static ?string $modelLabel = 'filière';
-    protected static ?string $pluralModelLabel = 'filières';
+    protected static ?string $navigationLabel = 'Departements';
+    protected static ?string $modelLabel = 'Departement';
+    protected static ?string $pluralModelLabel = 'Departements';
     protected static ?string $navigationGroup = 'Gestion académique';
     protected static ?int $navigationSort = 2;
 
@@ -34,14 +34,14 @@ class FiliereResource extends Resource
                         Forms\Components\TextInput::make('code')
                             ->required()
                             ->maxLength(10)
-                            ->label('Code filière')
+                            ->label('Code Departement')
                             ->unique(ignoreRecord: true)
                             ->columnSpan(1),
 
                         Forms\Components\TextInput::make('name')
                             ->required()
                             ->maxLength(255)
-                            ->label('Nom de la filière')
+                            ->label('Nom de la Departement')
                             ->columnSpan(2),
                     ])->columns(3),
 
@@ -65,20 +65,19 @@ class FiliereResource extends Resource
                         Forms\Components\Select::make('degree_level')
                             ->required()
                             ->options([
-                                'bac+1' => 'BAC+1',
-                                'bac+2' => 'BAC+2 (DEUG)',
-                                'bac+3' => 'BAC+3 (Licence)',
-                                'bac+4' => 'BAC+4 (Maîtrise)',
-                                'bac+5' => 'BAC+5 (Master)',
-                                'doctorat' => 'Doctorat',
+                                'EACG+1' => 'EACG+1',
+                                'EACG+2' => 'EACG+2 ',
+                                'EACG+3' => 'EACG+3 ',
+                                'EACG+5' => 'EACG+5 ',
+
                             ])
-                            ->label('Niveau de diplôme')
+                            ->label('Niveau d\' acreditation')
                             ->columnSpan(1),
 
                         Forms\Components\Select::make('responsable_id')
                            // ->options(User::where('role', 'teacher')->pluck('name', 'id'))
                             ->searchable()
-                            ->label('Responsable pédagogique')
+                            ->label('Responsable du departement')
                             ->columnSpan(1),
                     ])->columns(2),
 
@@ -181,7 +180,7 @@ class FiliereResource extends Resource
             ])
             ->emptyStateActions([
                 Tables\Actions\CreateAction::make()
-                    ->label('Ajouter une filière'),
+                    ->label('Ajouter une Departement'),
             ])
             ->defaultSort('name')
             ->groups([

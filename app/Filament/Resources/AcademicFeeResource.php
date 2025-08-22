@@ -70,7 +70,7 @@ class AcademicFeeResource extends Resource
                     ->schema([
                         Forms\Components\Select::make('filiere_id')
                             ->required()
-                            ->label('Filière')
+                            ->label('Departement')
                             ->options(
                                 Filiere::query()
                                     ->whereNotNull('name') // ou le champ correct
@@ -81,7 +81,7 @@ class AcademicFeeResource extends Resource
                             ->preload(),
                         Forms\Components\Select::make('promotion_id')
                             ->required()
-                            ->label('Promotion')
+                            ->label('Annee budgétaire')
                             ->options(
                                 Promotion::query()
                                     ->whereNotNull('year') // ou le champ correct
@@ -113,10 +113,10 @@ class AcademicFeeResource extends Resource
                     ->label('Montant'),
                 Tables\Columns\TextColumn::make('filiere.name')
                     ->sortable()
-                    ->label('Filière'),
+                    ->label('Departement'),
                 Tables\Columns\TextColumn::make('promotion.year')
                     ->sortable()
-                    ->label('Promotion'),
+                    ->label('Annee budgétaire'),
                 Tables\Columns\TextColumn::make('frequency')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {

@@ -18,10 +18,10 @@ class StudentResource extends Resource
     protected static ?string $model = Student::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-academic-cap';
-    protected static ?string $navigationLabel = 'Étudiants';
-    protected static ?string $modelLabel = 'étudiant';
-    protected static ?string $pluralModelLabel = 'étudiants';
-    protected static ?string $navigationGroup = 'Gestion académique';
+    protected static ?string $navigationLabel = 'Agents';
+    protected static ?string $modelLabel = 'Agent';
+    protected static ?string $pluralModelLabel = 'Agents';
+    protected static ?string $navigationGroup = 'Gestion des Agents';
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
@@ -50,7 +50,7 @@ class StudentResource extends Resource
                     ->schema([
                         Forms\Components\Select::make('promotion_id')
                             ->relationship('promotion', 'year')
-                            ->label('Promotion')
+                            ->label('Année Bugétaire')
                             ->required()
                             ->searchable()
                             ->preload()
@@ -58,7 +58,7 @@ class StudentResource extends Resource
 
                         Forms\Components\Select::make('filiere_id')
                             ->relationship('filiere', 'name')
-                            ->label('Filière')
+                            ->label('Departement')
                             ->required()
                             ->searchable()
                             ->preload()
@@ -66,29 +66,29 @@ class StudentResource extends Resource
 
                         Forms\Components\Select::make('niveau')
                             ->options([
-                                '1' => 'Niveau 1',
-                                '2' => 'Niveau 2',
-                                '3' => 'Niveau 3',
-                                '4' => 'Niveau 4',
-                                '5' => 'Niveau 5',
+                                '1' => 'priorite 1',
+                                '2' => 'priorite 2',
+                                '3' => 'priorite 3',
+                                '4' => 'priorite 4',
+                                '5' => 'priorite 5',
                             ])
                             ->required()
-                            ->label('Niveau d\'étude')
+                            ->label('Niveau de l\'agent')
                             ->columnSpan(1),
 
                         Forms\Components\Select::make('status')
                             ->options([
                                 'actif' => 'Actif',
                                 'inactif' => 'Inactif',
-                                'diplomé' => 'Diplômé',
-                                'abandon' => 'Abandon',
+                                'diplomé' => 'Licencié',
+                                'abandon' => 'Retrait',
                             ])
                             ->required()
-                            ->label('Statut académique')
+                            ->label('Statut De l\'agent')
                             ->columnSpan(1),
 
                         Forms\Components\DatePicker::make('date_inscription')
-                            ->label('Date d\'inscription')
+                            ->label('Date d\'engagement')
                             ->required()
                             ->default(now())
                             ->columnSpan(1),
@@ -116,7 +116,7 @@ class StudentResource extends Resource
                             ->columnSpan(1),
 
                         Forms\Components\FileUpload::make('documents')
-                            ->label('Documents académiques')
+                            ->label('Documents Professionnels')
                             ->multiple()
                             ->directory('students/documents')
                             ->columnSpanFull(),
@@ -145,7 +145,7 @@ class StudentResource extends Resource
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('filiere.name')
-                    ->label('Filière')
+                    ->label('Departement')
                     ->searchable()
                     ->sortable()
                     ->badge()
@@ -180,7 +180,7 @@ class StudentResource extends Resource
                         match ($state) {
                             'actif' => 'Actif',
                             'inactif' => 'Inactif',
-                            'diplomé' => 'Diplômé',
+                            'diplomé' => '',
                             'abandon' => 'Abandon',
                             default => $state,
                         }),
@@ -200,13 +200,13 @@ class StudentResource extends Resource
                     ->relationship('promotion', 'year'),
 
                 Tables\Filters\SelectFilter::make('niveau')
-                    ->label('Niveau')
+                    ->label('priorité')
                     ->options([
-                        '1' => 'Niveau 1',
-                        '2' => 'Niveau 2',
-                        '3' => 'Niveau 3',
-                        '4' => 'Niveau 4',
-                        '5' => 'Niveau 5',
+                        '1' => 'priorité 1',
+                        '2' => 'priorité 2',
+                        '3' => 'priorité 3',
+                        '4' => 'priorité 4',
+                        '5' => 'priorité 5',
                     ]),
 
                 Tables\Filters\SelectFilter::make('status')
@@ -214,8 +214,8 @@ class StudentResource extends Resource
                     ->options([
                         'actif' => 'Actif',
                         'inactif' => 'Inactif',
-                        'diplomé' => 'Diplômé',
-                        'abandon' => 'Abandon',
+                        'diplomé' => 'Licencié',
+                        'abandon' => 'retrait',
                     ]),
             ])
             ->actions([
@@ -238,12 +238,12 @@ class StudentResource extends Resource
             ])
             ->emptyStateActions([
                 Tables\Actions\CreateAction::make()
-                    ->label('Ajouter étudiant'),
+                    ->label('Ajouter Agent'),
             ])
             ->defaultSort('date_inscription', 'desc')
             ->groups([
                 Tables\Grouping\Group::make('filiere.name')
-                    ->label('Filière')
+                    ->label('Departement')
                     ->collapsible(),
                 Tables\Grouping\Group::make('niveau')
                     ->label('Niveau')

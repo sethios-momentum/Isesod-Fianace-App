@@ -18,7 +18,7 @@ class PromotionResource extends Resource
     protected static ?string $model = Promotion::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-        protected static ?string $navigationGroup = 'Gestion académique';
+        protected static ?string $navigationGroup = 'Paramètres';
 
 
     public static function form(Form $form): Form

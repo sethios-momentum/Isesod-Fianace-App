@@ -88,7 +88,7 @@ class PaymentResource extends Resource
                     Forms\Components\Select::make('student_id')
                         ->relationship('student', 'matricule') // Assurez-vous que cette relation existe
                         ->required()
-                        ->label('Étudiant')
+                        ->label('Agent')
                         ->searchable()
                         ->preload()
                         ->createOptionForm([ // Ajout d'un formulaire de création si nécessaire
@@ -101,7 +101,7 @@ class PaymentResource extends Resource
                     Forms\Components\Select::make('academic_fee_id')
                       ->relationship('academicFee', 'name') // Assurez-vous que cette relation existe
                         ->required()
-                        ->label('Frais académique')
+                        ->label('Designation du Frais')
                         ->searchable()
                         ->preload(),
 
@@ -131,13 +131,13 @@ public static function table(Table $table): Table
 
             Tables\Columns\TextColumn::make('amount')
                 ->numeric()
-                ->prefix('CDF ')
+                ->prefix('USD ')
                 ->sortable()
                 ->label('Montant')
                 ->color('success'),
 
             Tables\Columns\TextColumn::make('student.user_id') // Utilisation correcte de la relation
-                ->label('Étudiant')
+                ->label('Agent')
                 ->searchable()
                 ->sortable(),
 
